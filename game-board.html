@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Battleangelz — TCG Arena</title>
+    <link rel="stylesheet" href="game-board.css">
+</head>
+<body>
+    <!-- Welcome Screen -->
+    <div id="welcomeScreen" class="welcome-screen">
+        <a href="index.html" class="return-home-btn"><span>← Home</span></a>
+
+        <div class="welcome-content">
+            <img src="assets/battleangelz-logo.png" alt="Battleangelz" class="site-logo">
+            <p class="welcome-subtitle">Series 1: Genesis — Quick Play NFT TCG</p>
+
+            <div class="game-rules-mini">
+                <p>6 Angels × 6 Supports · First to 4 Vanquishes wins · Under 5 min</p>
+            </div>
+
+            <div id="opponent-selection" class="opponent-selection">
+                <button id="aiOpponentBtn" class="opponent-btn ai-btn">
+                    <h3>VS AI</h3>
+                    <p>Practice against the computer</p>
+                    <span class="btn-icon">🤖</span>
+                </button>
+                <button id="humanOpponentBtn" class="opponent-btn human-btn">
+                    <h3>VS HUMAN</h3>
+                    <p>Battle another player online</p>
+                    <span class="btn-icon">👥</span>
+                </button>
+            </div>
+
+            <p id="guestMultiplayerNotice" class="guest-warning" style="display: none;">
+                Sign in to battle other players online.
+            </p>
+
+            <div id="lobbySection" class="lobby-section" style="display: none;">
+                <h3>Game Lobby</h3>
+                <div id="lobbyUsernameWrapper" class="username-display">
+                    <p>Logged in as <span id="lobbyUsernameDisplay"></span></p>
+                </div>
+                <div id="lobby-options" class="lobby-options">
+                    <button id="createGameBtn" class="lobby-btn">Create Game</button>
+                    <div class="join-game-section">
+                        <input type="text" id="gameCodeInput" placeholder="Game code..." maxlength="6">
+                        <button id="joinExistingBtn" class="lobby-btn">Join</button>
+                    </div>
+                </div>
+                <div id="waitingMessage" class="waiting-message" style="display: none;">
+                    <p>Waiting for opponent...</p>
+                    <p id="gameCodeDisplay">Code: <strong>------</strong></p>
+                    <button id="cancelWaitBtn" class="cancel-btn">Cancel</button>
+                </div>
+            </div>
+
+            <div class="game-footer">
+                <button id="backToMenuBtn" class="back-btn" onclick="window.location.href='index.html'">← Main Menu</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Game Container -->
+    <div class="game-container" id="gameContainer" style="display: none;">
+        <a href="index.html" class="return-home-btn"><span>← Home</span></a>
+
+        <!-- Top Score Bar -->
+        <div class="top-bar">
+            <div class="score-display">
+                <div class="player-score">
+                    <h3>YOU</h3>
+                    <p id="playerScore">0 / 4</p>
+                </div>
+                <div class="turn-indicator">
+                    <h3>TURN</h3>
+                    <p id="turnIndicator">Setup</p>
+                </div>
+                <div class="opponent-score">
+                    <h3>OPPONENT</h3>
+                    <p id="opponentScore">0 / 4</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="board-layout">
+            <!-- Left Column: Field -->
+            <div class="field-column">
+                <!-- Opponent Area -->
+                <div class="field-area opponent-area">
+                    <h2 class="field-label">OPPONENT'S LINEUP</h2>
+                    <div class="lineup-zone">
+                        <div class="active-slot">
+                            <div id="oppActive" class="card empty">
+                                <p class="card-label">ACTIVE</p>
+                            </div>
+                        </div>
+                        <div class="lineup-row">
+                            <div id="oppLineup1" class="card small empty"><p>L1</p></div>
+                            <div id="oppLineup2" class="card small empty"><p>L2</p></div>
+                            <div id="oppLineup3" class="card small empty"><p>L3</p></div>
+                            <div id="oppLineup4" class="card small empty"><p>L4</p></div>
+                            <div id="oppLineup5" class="card small empty"><p>L5</p></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Battle Log -->
+                <div class="field-log">
+                    <div class="battle-log">
+                        <div id="logContent" class="log-content">
+                            <p>Welcome to Battleangelz!</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Player Area -->
+                <div class="field-area player-area">
+                    <h2 class="field-label">YOUR LINEUP</h2>
+                    <div class="lineup-zone">
+                        <div class="active-slot">
+                            <div id="playerActive" class="card empty">
+                                <p class="card-label">ACTIVE</p>
+                            </div>
+                        </div>
+                        <div class="lineup-row">
+                            <div id="playerLineup1" class="card small empty selectable"><p>L1</p></div>
+                            <div id="playerLineup2" class="card small empty selectable"><p>L2</p></div>
+                            <div id="playerLineup3" class="card small empty selectable"><p>L3</p></div>
+                            <div id="playerLineup4" class="card small empty selectable"><p>L4</p></div>
+                            <div id="playerLineup5" class="card small empty selectable"><p>L5</p></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Support Cards -->
+                <div class="support-zone">
+                    <h2 class="field-label">SUPPORT CARDS</h2>
+                    <div class="support-row">
+                        <div id="support1" class="support-card"><p>S1</p></div>
+                        <div id="support2" class="support-card"><p>S2</p></div>
+                        <div id="support3" class="support-card"><p>S3</p></div>
+                        <div id="support4" class="support-card"><p>S4</p></div>
+                        <div id="support5" class="support-card"><p>S5</p></div>
+                        <div id="support6" class="support-card"><p>S6</p></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Column: Actions & Info -->
+            <div class="action-column">
+                <div class="action-panel">
+                    <div class="action-buttons">
+                        <button id="deployBtn" class="action-btn primary-btn">DEPLOY LINEUP</button>
+                        <button id="promoteBtn" class="action-btn" disabled>PROMOTE (click lineup card)</button>
+                        <button id="attack1Btn" class="action-btn attack-btn" disabled>ATTACK 1</button>
+                        <button id="attack2Btn" class="action-btn attack-btn" disabled>ATTACK 2</button>
+                        <button id="ascensionBtn" class="action-btn ascension-btn" style="display: none;">⚡ ARCHANGEL'S ASCENSION</button>
+                        <button id="endTurnBtn" class="action-btn" disabled>END TURN</button>
+                    </div>
+
+                    <div id="cardInfo" class="card-info">
+                        <h3>ANGEL INFO</h3>
+                        <div class="info-content">
+                            <div class="info-basics">
+                                <p><strong>Name:</strong> <span id="infoName">-</span></p>
+                                <p><strong>Type:</strong> <span id="infoType">-</span></p>
+                            </div>
+                            <div class="info-basics">
+                                <p><strong>HP:</strong> <span id="infoHP">-</span></p>
+                                <p><strong>AP:</strong> <span id="infoAP">-</span></p>
+                            </div>
+                            <div class="info-basics">
+                                <p><strong>Overlay:</strong> <span id="infoOverlay">-</span></p>
+                                <p><strong>Blessing:</strong> <span id="infoBlessing">None</span></p>
+                            </div>
+                            <div class="info-moves">
+                                <div class="info-move">
+                                    <div class="info-move-header">
+                                        <span class="info-move-label">Attack 1</span>
+                                        <span class="info-move-name" id="infoAtk1Name">-</span>
+                                        <div class="info-move-stats">
+                                            <span class="info-tag">AP <span id="infoAtk1Cost">-</span></span>
+                                            <span class="info-tag">DMG <span id="infoAtk1Dmg">-</span></span>
+                                        </div>
+                                    </div>
+                                    <p class="info-move-desc" id="infoAtk1Desc">Select a card to view.</p>
+                                </div>
+                                <div class="info-move">
+                                    <div class="info-move-header">
+                                        <span class="info-move-label">Attack 2</span>
+                                        <span class="info-move-name" id="infoAtk2Name">-</span>
+                                        <div class="info-move-stats">
+                                            <span class="info-tag">AP <span id="infoAtk2Cost">-</span></span>
+                                            <span class="info-tag">DMG <span id="infoAtk2Dmg">-</span></span>
+                                        </div>
+                                    </div>
+                                    <p class="info-move-desc" id="infoAtk2Desc"></p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="turn-rules">
+                        <h4>TURN FLOW</h4>
+                        <p>1. Start Phase — AP regen (+100) + status effects</p>
+                        <p>2. Support Phase — Play 0-1 Support card</p>
+                        <p>3. Promote Phase — Free promote (optional)</p>
+                        <p>4. Attack Phase — Active Angel attacks</p>
+                        <p>5. End Turn</p>
+                        <p class="note">★ First to 4 Vanquishes wins!</p>
+                        <p class="note">★ Overlays: Shiny +50 AP / Holo +100 AP</p>
+                        <p class="note">★ ~35% of NFTs have a unique Blessing</p>
+                    </div>
+
+                    <div class="status-effects">
+                        <h4>ACTIVE EFFECTS</h4>
+                        <div id="playerEffects" class="effects-list">
+                            <p class="no-effects">None</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Game Over Overlay -->
+    <div id="gameOverOverlay" class="game-over-overlay" style="display: none;">
+        <div class="game-over-banner">
+            <h1 id="gameOverTitle" class="game-over-title">VICTORY!</h1>
+            <p id="gameOverMessage" class="game-over-message">You dominated the arena!</p>
+            <div class="game-over-buttons">
+                <a href="game-board.html" class="game-over-btn play-again">PLAY AGAIN</a>
+                <a href="index.html" class="game-over-btn home">HOME</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Portrait Orientation Message (tablets only) -->
+    <div class="portrait-message">
+        <div class="portrait-content">
+            <h2>🔄 Rotate Your Device</h2>
+            <p>Landscape orientation recommended for the best tablet experience.</p>
+        </div>
+    </div>
+
+    <!-- Card Preview Modal -->
+    <div id="cardPreviewOverlay" class="card-preview-overlay">
+        <div class="card-preview-scene" id="cardPreviewScene">
+            <div class="card-preview-inner" id="cardPreviewInner">
+                <!-- Content populated by JS -->
+            </div>
+        </div>
+        <span class="preview-close-hint">TAP ANYWHERE TO CLOSE</span>
+    </div>
+
+    <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+    <script src="angel-data.js"></script>
+    <script src="game-engine.js"></script>
+    <script>
+        // Welcome screen logic
+        const aiBtn = document.getElementById('aiOpponentBtn');
+        const humanBtn = document.getElementById('humanOpponentBtn');
+        const welcomeScreen = document.getElementById('welcomeScreen');
+        const gameContainer = document.getElementById('gameContainer');
+
+        if (aiBtn) {
+            aiBtn.addEventListener('click', () => {
+                welcomeScreen.style.display = 'none';
+                gameContainer.style.display = 'flex';
+            });
+        }
+
+        if (humanBtn) {
+            humanBtn.addEventListener('click', () => {
+                const lobbySection = document.getElementById('lobbySection');
+                const oppSelection = document.getElementById('opponent-selection');
+                if (lobbySection) lobbySection.style.display = 'block';
+                if (oppSelection) oppSelection.style.display = 'none';
+            });
+        }
+
+        // Auto-enter game if mode=ai in URL
+        const urlParams = new URLSearchParams(window.location.search);
+        if (urlParams.get('mode') === 'ai') {
+            if (welcomeScreen) welcomeScreen.style.display = 'none';
+            if (gameContainer) gameContainer.style.display = 'flex';
+        }
+    </script>
+</body>
+</html>

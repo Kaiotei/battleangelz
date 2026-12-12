@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile — Battleangelz</title>
+    <link rel="stylesheet" href="game-board.css">
+    <link rel="stylesheet" href="profile.css">
+</head>
+<body>
+    <!-- Return to Home Button -->
+    <a href="index.html" class="return-home-btn">
+        <span>← Return to Home</span>
+    </a>
+
+    <!-- Profile Container (Mini version in top right) -->
+    <div id="profileContainer" class="profile-container">
+        <div class="profile-mini" id="profileMini">
+            <div class="profile-avatar">
+                <img id="profilePicMini" src="https://via.placeholder.com/60" alt="Profile">
+            </div>
+            <div class="profile-info">
+                <h3 id="profileUsernameMini">Username</h3>
+                <p class="profile-stats">
+                    <span class="wins">W: <span id="profileWinsMini">0</span></span>
+                    <span class="losses">L: <span id="profileLossesMini">0</span></span>
+                </p>
+            </div>
+            <button id="connectWalletBtnProfile" class="connect-wallet-btn-profile">
+                <span class="wallet-icon">👛</span>
+                <span id="walletButtonTextProfile">Connect</span>
+            </button>
+        </div>
+    </div>
+
+    <div class="profile-page-container">
+        <img src="assets/battleangelz-logo.png" alt="Battleangelz" class="site-logo site-logo-sm">
+        <h1 class="profile-title">Player Profile</h1>
+
+        <div class="profile-grid">
+            <!-- Profile Info Card -->
+            <div class="profile-card profile-info-card">
+                <h2>Profile Information</h2>
+                <div class="profile-pic-section">
+                    <div class="profile-pic-large">
+                        <img id="profilePicLarge" src="https://via.placeholder.com/150" alt="Profile Picture">
+                    </div>
+                    <div class="profile-pic-controls">
+                        <input type="file" id="profilePicUpload" accept="image/*" style="display: none;">
+                        <button id="uploadPicBtn" class="profile-btn">Upload Picture</button>
+                        <button id="removePicBtn" class="profile-btn secondary-btn">Remove Picture</button>
+                    </div>
+                </div>
+                <div class="profile-details">
+                    <p><strong>Username:</strong> <span id="profileUsernameDisplay">Loading...</span></p>
+                    <p><strong>Wallet:</strong> <span id="profileWalletDisplay">Not Connected</span></p>
+                    <p><strong>Member Since:</strong> <span id="profileMemberSince">Unknown</span></p>
+                </div>
+            </div>
+
+            <!-- Stats Card -->
+            <div class="profile-card stats-card">
+                <h2>Battle Statistics</h2>
+                <div class="stats-grid">
+                    <div class="stat-box wins-box">
+                        <div class="stat-number" id="statsWins">0</div>
+                        <div class="stat-label">Wins</div>
+                    </div>
+                    <div class="stat-box losses-box">
+                        <div class="stat-number" id="statsLosses">0</div>
+                        <div class="stat-label">Losses</div>
+                    </div>
+                    <div class="stat-box winrate-box">
+                        <div class="stat-number" id="statsWinrate">0%</div>
+                        <div class="stat-label">Win Rate</div>
+                    </div>
+                    <div class="stat-box games-box">
+                        <div class="stat-number" id="statsGames">0</div>
+                        <div class="stat-label">Total Games</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- NFT Collection Card -->
+            <div class="profile-card nft-card">
+                <h2>Battle Angelz NFT Collection</h2>
+                <p class="deck-instructions" id="deckInstructions" style="display: none;">
+                    Select 4 NFTs for your Active Deck (click to toggle)
+                </p>
+                <div id="nftGallery" class="nft-gallery">
+                    <p class="nft-message">Connect your wallet to view your NFTs</p>
+                </div>
+            </div>
+
+            <!-- Active Deck Card -->
+            <div class="profile-card deck-card" id="deckCard" style="display: none;">
+                <h2>Active Battle Deck</h2>
+                <p class="deck-count"><span id="deckCount">0</span>/4 Cards Selected</p>
+                <div id="activeDeck" class="active-deck">
+                    <div class="deck-slot empty" data-slot="0">
+                        <span class="slot-number">1</span>
+                        <span class="slot-label">Empty</span>
+                    </div>
+                    <div class="deck-slot empty" data-slot="1">
+                        <span class="slot-number">2</span>
+                        <span class="slot-label">Empty</span>
+                    </div>
+                    <div class="deck-slot empty" data-slot="2">
+                        <span class="slot-number">3</span>
+                        <span class="slot-label">Empty</span>
+                    </div>
+                    <div class="deck-slot empty" data-slot="3">
+                        <span class="slot-number">4</span>
+                        <span class="slot-label">Empty</span>
+                    </div>
+                </div>
+                <div class="deck-actions">
+                    <button id="saveDeckBtn" class="profile-btn" disabled>Save Deck</button>
+                    <button id="clearDeckBtn" class="profile-btn secondary-btn">Clear Deck</button>
+                </div>
+                <div id="deckMessage" class="message-box" style="display: none;"></div>
+            </div>
+
+            <!-- Security Card -->
+            <div class="profile-card security-card">
+                <h2>Security Settings</h2>
+                <form id="changePasswordForm" class="security-form">
+                    <div class="form-group">
+                        <label for="currentPassword">Current Password</label>
+                        <input type="password" id="currentPassword" placeholder="Enter current password" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="newPassword">New Password</label>
+                        <input type="password" id="newPassword" placeholder="Enter new password" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="confirmPassword">Confirm New Password</label>
+                        <input type="password" id="confirmPassword" placeholder="Confirm new password" required>
+                    </div>
+                    <button type="submit" class="profile-btn">Change Password</button>
+                </form>
+                <div id="passwordMessage" class="message-box" style="display: none;"></div>
+            </div>
+        </div>
+
+        <div class="profile-actions">
+            <button id="backToGameBtn" class="profile-btn large-btn">Back to Game</button>
+            <button id="logoutBtn" class="profile-btn secondary-btn large-btn">Logout</button>
+        </div>
+    </div>
+
+    <script src="profile.js"></script>
+</body>
+</html>

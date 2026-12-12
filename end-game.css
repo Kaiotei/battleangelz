@@ -1,0 +1,226 @@
+/* ========================================
+   BATTLEANGELZ — End Game (Winner / Loser)
+   AngelGotchi Terminal · Y2K Webcore · Purple / White / Pink
+   ======================================== */
+
+:root {
+    --purple-main: #CBA9F4;
+    --purple-dark: #6240c4;
+    --purple-deeper: #3515a5;
+    --text-dark: #333;
+    --text-white: #fff;
+    --text-muted: #666;
+    --accent-blue: #091ABC;
+    --accent-hover: #6701cd;
+    --accent-pink: #f1baff;
+    --neon-green: #BBEC66;
+    --gold: #e8d5a0;
+    --danger: #c0392b;
+    --panel-bg: radial-gradient(circle, rgba(255,255,255,1) 68%, rgba(236,230,255,1) 91%, rgba(230,211,255,1) 100%);
+    --purple-gradient: linear-gradient(180deg, rgba(197,189,232,0.9) 5%, rgba(102,79,189,0.89) 39%, rgba(155,132,222,0.88) 92%);
+    --ridge-border: 3px ridge var(--purple-main);
+    --header-shadow: #ffffff8a 0px 0px 2px 3px inset;
+    --text-glow: 1px 1px 2px #f1baff, -1px -1px 2px #8691eb, 0px -1px 2px #cfeeff;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: 'MS UI Gothic', 'Segoe UI', Arial, sans-serif;
+    font-size: 13px;
+    font-weight: 400;
+    background: url(https://cinni.net/images/web/bg/sparklecloud.gif) center / cover fixed;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-dark);
+    cursor: url(https://cur.cursors-4u.net/games/gam-10/gam987.png), auto;
+}
+
+/* ── SELECTION ── */
+::selection {
+    background: transparent;
+    text-shadow: 0 0 5px #a855f5, 0 0 10px #a855f5, 0 0 20px #a855f5, 0 0 40px #a855f5;
+    color: #d8b4fe;
+}
+
+/* ── CONTAINER ── */
+.container {
+    text-align: center;
+    max-width: 560px;
+    width: 92%;
+    padding: 48px 40px;
+    background: var(--panel-bg);
+    border: var(--ridge-border);
+    border-radius: 60px 0px 0px 0px;
+    box-shadow:
+        var(--header-shadow),
+        4px 4px 16px rgba(98, 64, 196, 0.15);
+}
+
+/* ── LOGO ── */
+.site-logo {
+    display: block;
+    max-width: 380px;
+    width: 80%;
+    height: auto;
+    margin: 0 auto 20px;
+    filter: drop-shadow(0 0 12px rgba(98, 64, 196, 0.5)) drop-shadow(0 0 30px rgba(203, 169, 244, 0.3));
+    pointer-events: none;
+    user-select: none;
+}
+
+/* ── RESULT TITLE ── */
+.result-title {
+    font-size: 42px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    margin-bottom: 12px;
+    text-transform: uppercase;
+}
+
+.result-title.win {
+    background: linear-gradient(135deg, var(--neon-green), var(--accent-blue), var(--purple-dark));
+    background-size: 200% 200%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: winGlow 3s ease infinite;
+    filter: drop-shadow(0 0 10px rgba(187, 236, 102, 0.4));
+}
+
+@keyframes winGlow {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+.result-title.lose {
+    color: var(--danger);
+    text-shadow: 0 0 10px rgba(192, 57, 43, 0.3);
+}
+
+/* ── RESULT MESSAGE ── */
+.result-message {
+    font-size: 18px;
+    color: var(--text-muted);
+    margin-bottom: 28px;
+    letter-spacing: 1px;
+}
+
+/* ── STATS ── */
+.stats {
+    padding: 14px 20px;
+    background: rgba(203, 169, 244, 0.1);
+    border: 2px ridge var(--purple-main);
+    border-radius: 10px;
+    margin-bottom: 30px;
+}
+
+.stats p {
+    font-size: 15px;
+    color: var(--purple-dark);
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+/* Winner-specific glow */
+body.winner .stats {
+    border-color: var(--neon-green);
+    background: rgba(187, 236, 102, 0.08);
+}
+
+body.winner .stats p {
+    color: #2d6b0f;
+}
+
+/* Loser-specific styling */
+body.loser .stats {
+    border-color: rgba(192, 57, 43, 0.4);
+    background: rgba(192, 57, 43, 0.05);
+}
+
+body.loser .stats p {
+    color: var(--text-muted);
+}
+
+/* ── BUTTONS ── */
+.buttons {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.btn {
+    display: inline-block;
+    padding: 14px 32px;
+    border: var(--ridge-border);
+    border-radius: 10px;
+    font-family: 'MS UI Gothic', 'Segoe UI', Arial, sans-serif;
+    font-weight: bold;
+    font-size: 16px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    cursor: url(https://cur.cursors-4u.net/games/gam-10/gam987.png), pointer;
+    transition: all 0.3s;
+    text-decoration: none;
+    text-align: center;
+    min-width: 160px;
+}
+
+.btn:hover {
+    transform: translateY(-3px);
+}
+
+.btn.play-again {
+    background: var(--purple-gradient);
+    color: var(--text-white);
+    box-shadow: var(--header-shadow);
+    text-shadow: var(--text-glow);
+}
+
+.btn.play-again:hover {
+    box-shadow: 0 6px 20px rgba(98, 64, 196, 0.3), var(--header-shadow);
+}
+
+.btn.home {
+    background: #fff;
+    color: var(--purple-dark);
+}
+
+.btn.home:hover {
+    border-color: var(--purple-dark);
+    box-shadow: 0 4px 14px rgba(98, 64, 196, 0.15);
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 600px) {
+    .container {
+        padding: 32px 20px;
+        border-radius: 40px 0px 0px 0px;
+        width: 96%;
+    }
+    .site-logo { max-width: 260px; }
+    .result-title { font-size: 30px; letter-spacing: 2px; }
+    .result-message { font-size: 15px; }
+    .buttons {
+        flex-direction: column;
+        align-items: center;
+        gap: 12px;
+    }
+    .btn {
+        width: 100%;
+        max-width: 260px;
+        padding: 14px 24px;
+        font-size: 14px;
+    }
+}
+
+@media (max-width: 375px) {
+    .container { padding: 24px 16px; border-radius: 30px 0px 0px 0px; }
+    .result-title { font-size: 24px; }
+    .result-message { font-size: 14px; }
+    .stats p { font-size: 13px; }
+}

@@ -1,0 +1,10 @@
+Artwork and images
+==================
+
+The MIT License in LICENSE covers the code in this repository only.
+
+Images, photos, icons and other artwork in this repository (.png, .jpg, .jpeg,
+.gif, .webp and image-like .svg files) are Copyright (c) 2026 Kaiotei.
+All rights reserved. They are included so the game can be played. You may not
+reuse, redistribute or sell the Battle Angelz artwork, logo or characters outside
+this game without permission.

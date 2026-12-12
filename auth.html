@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Battleangelz — Login</title>
+    <link rel="stylesheet" href="auth.css">
+</head>
+<body>
+    <div class="auth-container">
+        <div class="auth-box">
+            <img src="assets/battleangelz-logo.png" alt="Battleangelz" class="site-logo">
+            <p class="auth-subtitle">Enter the Arena</p>
+            
+            <!-- Sign In Form -->
+            <div id="signInForm" class="auth-form">
+                <h2>SIGN IN</h2>
+                <div class="form-group">
+                    <label>USERNAME</label>
+                    <input type="text" id="signInUsername" placeholder="Enter username..." autocomplete="username">
+                </div>
+                <div class="form-group">
+                    <label>PASSWORD</label>
+                    <input type="password" id="signInPassword" placeholder="Enter password..." autocomplete="current-password">
+                </div>
+                <button id="signInBtn" class="auth-btn primary">SIGN IN</button>
+                <p class="auth-switch">Don't have an account? <a href="#" id="showSignUp">Create one</a></p>
+            </div>
+            
+            <!-- Sign Up Form -->
+            <div id="signUpForm" class="auth-form" style="display: none;">
+                <h2>CREATE ACCOUNT</h2>
+                <div class="form-group">
+                    <label>USERNAME</label>
+                    <input type="text" id="signUpUsername" placeholder="Choose username..." autocomplete="username">
+                    <small>3-20 characters, letters and numbers only</small>
+                </div>
+                <div class="form-group">
+                    <label>PASSWORD</label>
+                    <input type="password" id="signUpPassword" placeholder="Choose password..." autocomplete="new-password">
+                    <small>Minimum 6 characters</small>
+                </div>
+                <div class="form-group">
+                    <label>CONFIRM PASSWORD</label>
+                    <input type="password" id="signUpPasswordConfirm" placeholder="Confirm password..." autocomplete="new-password">
+                </div>
+                <button id="signUpBtn" class="auth-btn primary">CREATE ACCOUNT</button>
+                <p class="auth-switch">Already have an account? <a href="#" id="showSignIn">Sign in</a></p>
+            </div>
+            
+            <!-- Wallet Connection Screen -->
+            <div id="walletScreen" class="wallet-screen" style="display: none;">
+                <h2>CONNECT WALLET</h2>
+                <p class="wallet-info">Connect your Solana wallet to load your Battleangelz NFTs</p>
+                
+                <div id="walletStatus" class="wallet-status">
+                    <p>No wallet connected</p>
+                </div>
+                
+                <div class="wallet-buttons">
+                    <button id="connectPhantomBtn" class="wallet-btn">
+                        <span class="wallet-icon">👻</span>
+                        Connect Phantom
+                    </button>
+                    <button id="connectSolflareBtn" class="wallet-btn">
+                        <span class="wallet-icon">🔥</span>
+                        Connect Solflare
+                    </button>
+                    <button id="connectBackpackBtn" class="wallet-btn">
+                        <span class="wallet-icon">🎒</span>
+                        Connect Backpack
+                    </button>
+                </div>
+                
+                <div id="nftStatus" class="nft-status" style="display: none;">
+                    <h3>YOUR BATTLEANGELZ NFTs</h3>
+                    <div id="nftList" class="nft-list">
+                        <p>Loading NFTs...</p>
+                    </div>
+                    <button id="continueToGameBtn" class="auth-btn primary" disabled>CONTINUE TO GAME</button>
+                </div>
+                
+                <button id="skipWalletBtn" class="auth-btn secondary">Skip (Use Default Deck)</button>
+                <button id="logoutBtn" class="auth-btn logout">LOGOUT</button>
+            </div>
+            
+            <div id="authMessage" class="auth-message"></div>
+        </div>
+    </div>
+    
+    <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+    <script src="auth.js"></script>
+</body>
+</html>

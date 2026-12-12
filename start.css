@@ -1,0 +1,413 @@
+/* ========================================
+   BATTLEANGELZ — Landing / Start Page
+   AngelGotchi Terminal · Y2K Webcore · Purple / White / Pink
+   ======================================== */
+
+/* ── LOGO ── */
+.site-logo {
+    display: block;
+    max-width: 520px;
+    width: 85%;
+    height: auto;
+    margin: 0 auto 8px;
+    filter: drop-shadow(0 0 12px rgba(98, 64, 196, 0.5)) drop-shadow(0 0 30px rgba(203, 169, 244, 0.3));
+    pointer-events: none;
+    user-select: none;
+}
+@media (max-width: 600px) {
+    .site-logo { max-width: 300px; }
+}
+
+:root {
+    --purple-main: #CBA9F4;
+    --purple-dark: #6240c4;
+    --purple-deeper: #3515a5;
+    --text-dark: #333;
+    --text-white: #fff;
+    --text-muted: #666;
+    --accent-blue: #091ABC;
+    --accent-hover: #6701cd;
+    --accent-pink: #f1baff;
+    --neon-green: #BBEC66;
+    --panel-bg: radial-gradient(circle, rgba(255,255,255,1) 68%, rgba(236,230,255,1) 91%, rgba(230,211,255,1) 100%);
+    --purple-gradient: linear-gradient(180deg, rgba(197,189,232,0.9) 5%, rgba(102,79,189,0.89) 39%, rgba(155,132,222,0.88) 92%);
+    --ridge-border: 3px ridge var(--purple-main);
+    --header-shadow: #ffffff8a 0px 0px 2px 3px inset;
+    --text-glow: 1px 1px 2px #f1baff, -1px -1px 2px #8691eb, 0px -1px 2px #cfeeff;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: 'MS UI Gothic', 'Segoe UI', Arial, sans-serif;
+    font-size: 13px;
+    font-weight: 400;
+    background: url(https://cinni.net/images/web/bg/sparklecloud.gif) center / cover fixed;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-dark);
+    cursor: url(https://cur.cursors-4u.net/games/gam-10/gam987.png), auto;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-text-size-adjust: 100%;
+    padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+
+/* ── SELECTION ── */
+::selection {
+    background: transparent;
+    text-shadow: 0 0 5px #a855f5, 0 0 10px #a855f5, 0 0 20px #a855f5, 0 0 40px #a855f5;
+    color: #d8b4fe;
+}
+
+.container {
+    text-align: center;
+    max-width: 700px;
+    width: 92%;
+    padding: 48px 40px;
+    background: var(--panel-bg);
+    border: var(--ridge-border);
+    border-radius: 60px 0px 0px 0px;
+    box-shadow:
+        var(--header-shadow),
+        4px 4px 16px rgba(98, 64, 196, 0.15);
+    position: relative;
+    z-index: 1;
+}
+
+/* ── Logo / Title ── */
+.logo-container {
+    margin-bottom: 48px;
+    animation: floatIn 1s ease-out;
+}
+
+@keyframes floatIn {
+    0% { opacity: 0; transform: translateY(-30px); }
+    100% { opacity: 1; transform: translateY(0); }
+}
+
+.title {
+    font-size: 60px;
+    font-weight: 700;
+    letter-spacing: 6px;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    background: var(--purple-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    filter: drop-shadow(0 0 12px rgba(98, 64, 196, 0.4));
+}
+
+.subtitle {
+    font-size: 18px;
+    color: var(--accent-pink);
+    letter-spacing: 3px;
+    text-shadow: var(--text-glow);
+}
+
+/* ── Menu Buttons ── */
+.menu-options {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    margin: 40px auto;
+    max-width: 480px;
+    width: 100%;
+    align-items: center;
+}
+
+.menu-btn {
+    background: #fff;
+    border: var(--ridge-border);
+    border-radius: 0px 0px 0px 40px;
+    padding: 22px 24px;
+    cursor: url(https://cur.cursors-4u.net/games/gam-10/gam987.png), pointer;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    width: 100%;
+}
+
+.menu-btn.locked {
+    opacity: 0.45;
+    filter: grayscale(0.3);
+}
+
+.menu-btn.locked:hover {
+    transform: none;
+    box-shadow: none;
+}
+
+.menu-btn::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(45deg, transparent, rgba(203, 169, 244, 0.08), transparent);
+    transform: rotate(45deg);
+    transition: all 0.6s;
+}
+
+.menu-btn:hover::before {
+    animation: shine 1.5s ease;
+}
+
+@keyframes shine {
+    0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+    100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+}
+
+.menu-btn:hover {
+    transform: translateY(-3px);
+    border-color: var(--purple-dark);
+    box-shadow: 0 6px 20px rgba(98, 64, 196, 0.2), var(--header-shadow);
+}
+
+.menu-btn:active {
+    transform: translateY(-1px);
+}
+
+.btn-content {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    width: 100%;
+}
+
+.btn-content h3 {
+    font-size: 20px;
+    margin: 0 0 6px 0;
+    color: var(--purple-dark);
+    letter-spacing: 2px;
+    text-align: center;
+    width: 100%;
+    text-transform: uppercase;
+    font-weight: bold;
+}
+
+.btn-content p {
+    font-size: 14px;
+    margin: 0;
+    color: var(--text-muted);
+    font-weight: normal;
+    width: 100%;
+    text-align: center;
+}
+
+.multiplayer-btn {
+    border-color: var(--purple-main);
+}
+
+.multiplayer-btn:hover {
+    border-color: var(--accent-blue);
+    box-shadow: 0 6px 20px rgba(9, 26, 188, 0.15), var(--header-shadow);
+}
+
+.multiplayer-btn .btn-content h3 {
+    color: var(--accent-blue);
+}
+
+.ai-btn {
+    border-color: var(--purple-main);
+}
+
+.ai-btn:hover {
+    border-color: var(--purple-dark);
+    box-shadow: 0 6px 20px rgba(98, 64, 196, 0.2), var(--header-shadow);
+}
+
+/* ── Auth Buttons ── */
+.auth-options {
+    display: flex;
+    gap: 20px;
+    margin: 32px 0;
+    justify-content: center;
+}
+
+.auth-btn {
+    background: #fff;
+    border: var(--ridge-border);
+    border-radius: 0px 40px 0px 0px;
+    padding: 18px 28px;
+    cursor: url(https://cur.cursors-4u.net/games/gam-10/gam987.png), pointer;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+    min-width: 180px;
+    text-align: center;
+}
+
+.auth-btn:hover {
+    transform: translateY(-3px);
+    border-color: var(--purple-dark);
+    box-shadow: 0 6px 20px rgba(98, 64, 196, 0.2), var(--header-shadow);
+}
+
+.auth-btn h3 {
+    font-size: 18px;
+    margin: 0 0 6px 0;
+    color: var(--purple-dark);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.auth-btn p {
+    font-size: 13px;
+    margin: 0;
+    color: var(--text-muted);
+    font-weight: normal;
+}
+
+.signin-btn {
+    border-color: var(--purple-main);
+}
+
+.signin-btn:hover {
+    border-color: var(--accent-blue);
+    box-shadow: 0 6px 20px rgba(9, 26, 188, 0.15), var(--header-shadow);
+}
+
+.signin-btn h3 {
+    color: var(--accent-blue);
+}
+
+.signup-btn {
+    border-color: var(--purple-main);
+}
+
+.signup-btn:hover {
+    border-color: var(--accent-pink);
+    box-shadow: 0 6px 20px rgba(241, 186, 255, 0.25), var(--header-shadow);
+}
+
+.signup-btn h3 {
+    color: var(--accent-hover);
+}
+
+/* ── Info ── */
+.info {
+    margin-top: 32px;
+    padding: 16px 20px;
+    background: rgba(203, 169, 244, 0.08);
+    border: 2px ridge var(--purple-main);
+    border-radius: 12px;
+}
+
+.info p {
+    font-size: 14px;
+    margin: 6px 0;
+    letter-spacing: 1px;
+    color: var(--text-muted);
+    font-weight: normal;
+}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar { width: 16px; }
+::-webkit-scrollbar-track {
+    background: url(https://cinni.net/images/web/scrollbar/track.png) repeat-y center;
+}
+::-webkit-scrollbar-thumb {
+    background: url(https://cinni.net/images/web/scrollbar/thumb.png) repeat-y center;
+    border: 2px solid var(--purple-main);
+}
+::-webkit-scrollbar-button:vertical:start:decrement {
+    background: url(https://cinni.net/images/web/scrollbar/up.png) no-repeat center;
+    height: 16px;
+}
+::-webkit-scrollbar-button:vertical:end:increment {
+    background: url(https://cinni.net/images/web/scrollbar/down.png) no-repeat center;
+    height: 16px;
+}
+
+/* ── Selection ── */
+::selection {
+    background: transparent;
+    text-shadow: 0 0 5px #a855f5, 0 0 10px #a855f5, 0 0 20px #a855f5, 0 0 40px #a855f5;
+    color: #d8b4fe;
+}
+
+/* ── Responsive ── */
+
+/* Tablet */
+@media (max-width: 768px) {
+    .container { padding: 36px 24px; width: 96%; border-radius: 40px 0px 0px 0px; }
+    .title { font-size: 42px; letter-spacing: 4px; }
+    .subtitle { font-size: 15px; }
+    .logo-container { margin-bottom: 36px; }
+    .menu-options { margin: 30px auto; gap: 16px; }
+    .menu-btn { padding: 18px 20px; }
+    .btn-content h3 { font-size: 18px; }
+    .btn-content p { font-size: 13px; }
+    .auth-options { gap: 14px; }
+    .auth-btn { padding: 16px 22px; }
+}
+
+/* Phone */
+@media (max-width: 600px) {
+    .container {
+        padding: 28px 16px;
+        border-radius: 30px 0px 0px 0px;
+        width: 96%;
+    }
+    .logo-container { margin-bottom: 28px; }
+    .title { font-size: 32px; letter-spacing: 3px; }
+    .subtitle { font-size: 13px; letter-spacing: 2px; }
+
+    .menu-options {
+        margin: 24px auto;
+        gap: 14px;
+        max-width: 100%;
+    }
+    .menu-btn {
+        padding: 18px 16px;
+        border-radius: 0px 0px 0px 30px;
+        min-height: 70px;
+    }
+    .btn-content h3 { font-size: 17px; letter-spacing: 1px; }
+    .btn-content p { font-size: 13px; }
+
+    .auth-options {
+        flex-direction: column;
+        align-items: center;
+        gap: 12px;
+        margin: 24px 0;
+    }
+    .auth-btn {
+        width: 100%;
+        min-width: auto;
+        padding: 16px 20px;
+        border-radius: 0px 30px 0px 0px;
+        min-height: 64px;
+    }
+    .auth-btn h3 { font-size: 16px; }
+    .auth-btn p { font-size: 12px; }
+
+    .info {
+        margin-top: 24px;
+        padding: 12px 14px;
+        border-radius: 10px;
+    }
+    .info p { font-size: 12px; letter-spacing: 0.5px; }
+}
+
+/* Very small phones */
+@media (max-width: 375px) {
+    .container { padding: 24px 14px; }
+    .title { font-size: 26px; letter-spacing: 2px; }
+    .subtitle { font-size: 12px; }
+    .menu-btn { padding: 16px 14px; }
+    .btn-content h3 { font-size: 15px; }
+    .auth-btn { padding: 14px 16px; }
+    .auth-btn h3 { font-size: 15px; }
+}

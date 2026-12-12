@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Battleangelz — NFT TCG</title>
+    <link rel="stylesheet" href="start.css">
+</head>
+<body>
+    <div class="container">
+        <div class="logo-container">
+            <img src="assets/battleangelz-logo.png" alt="Battleangelz" class="site-logo">
+            <p class="subtitle">Series 1: Genesis — Quick Play NFT TCG</p>
+        </div>
+
+        <div class="menu-options">
+            <button id="multiplayerBtn" class="menu-btn multiplayer-btn">
+                <div class="btn-content">
+                    <h3>🎯 MULTIPLAYER</h3>
+                    <p>Battle against other players online</p>
+                </div>
+            </button>
+
+            <button id="aiBtn" class="menu-btn ai-btn">
+                <div class="btn-content">
+                    <h3>🤖 TRAIN AGAINST AI</h3>
+                    <p>Practice with your Angel lineup</p>
+                </div>
+            </button>
+        </div>
+
+        <div class="auth-options">
+            <button class="auth-btn signin-btn" onclick="window.location.href='signin.html'">
+                <h3>🔑 SIGN IN</h3>
+                <p>Access your account</p>
+            </button>
+
+            <button class="auth-btn signup-btn" onclick="window.location.href='signup.html'">
+                <h3>✨ SIGN UP</h3>
+                <p>Create a new account</p>
+            </button>
+        </div>
+
+        <div class="menu-options" style="margin-top: 0;">
+            <button class="menu-btn" onclick="window.location.href='guide.html'" style="background: linear-gradient(135deg, #1a0033, #2d0052);">
+                <div class="btn-content">
+                    <h3>📖 GAME GUIDE</h3>
+                    <p>Rules, type chart, all 33 Angels & more</p>
+                </div>
+            </button>
+        </div>
+
+        <div class="info">
+            <p>Welcome to Battleangelz — A fast-paced NFT-powered TCG!</p>
+            <p>Series 1: Genesis · 33 Angels · 1333 unique NFTs · Overlays & Blessings · Under 5 min games</p>
+        </div>
+    </div>
+
+    <script>
+        const multiplayerBtn = document.getElementById('multiplayerBtn');
+        const aiBtn = document.getElementById('aiBtn');
+
+        if (multiplayerBtn) {
+            const updateMultiplayerState = () => {
+                const savedUsername = localStorage.getItem('username');
+                const isGuest = !savedUsername;
+
+                // Remove locked class - just redirect on click
+                // multiplayerBtn.classList.toggle('locked', isGuest);
+
+                const description = multiplayerBtn.querySelector('p');
+                if (description) {
+                    description.textContent = isGuest
+                        ? 'Sign in to battle other players'
+                        : 'Battle against other players online';
+                }
+
+                return { savedUsername, isGuest };
+            };
+
+            let { savedUsername, isGuest } = updateMultiplayerState();
+
+            multiplayerBtn.addEventListener('click', () => {
+                ({ savedUsername, isGuest } = updateMultiplayerState());
+                if (!isGuest) {
+                    window.location.href = 'game-board.html?mode=multiplayer';
+                } else {
+                    window.location.href = 'signin.html';
+                }
+            });
+        }
+
+        if (aiBtn) {
+            aiBtn.addEventListener('click', () => {
+                window.location.href = 'game-board.html?mode=ai';
+            });
+        }
+    </script>
+</body>
+</html>

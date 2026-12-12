@@ -1,0 +1,506 @@
+/* ========================================
+   BATTLEANGELZ — Auth Pages
+   AngelGotchi Terminal · Y2K Webcore · Purple / White / Pink
+   ======================================== */
+
+/* ── THEME VARIABLES ── */
+:root {
+    --purple-main: #CBA9F4;
+    --purple-dark: #6240c4;
+    --purple-deeper: #3515a5;
+    --text-dark: #333;
+    --text-white: #fff;
+    --text-muted: #666;
+    --accent-blue: #091ABC;
+    --accent-hover: #6701cd;
+    --accent-pink: #f1baff;
+    --neon-green: #BBEC66;
+    --gold: #e8d5a0;
+    --danger: #c0392b;
+    --panel-bg: radial-gradient(circle, rgba(255,255,255,1) 68%, rgba(236,230,255,1) 91%, rgba(230,211,255,1) 100%);
+    --purple-gradient: linear-gradient(180deg, rgba(197,189,232,0.9) 5%, rgba(102,79,189,0.89) 39%, rgba(155,132,222,0.88) 92%);
+    --ridge-border: 3px ridge var(--purple-main);
+    --header-shadow: #ffffff8a 0px 0px 2px 3px inset;
+    --text-glow: 1px 1px 2px #f1baff, -1px -1px 2px #8691eb, 0px -1px 2px #cfeeff;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: 'MS UI Gothic', 'Segoe UI', Arial, sans-serif;
+    font-size: 13px;
+    font-weight: 400;
+    background: url(https://cinni.net/images/web/bg/sparklecloud.gif) center / cover fixed;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-dark);
+    cursor: url(https://cur.cursors-4u.net/games/gam-10/gam987.png), auto;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-text-size-adjust: 100%;
+    padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+
+/* ── SELECTION ── */
+::selection {
+    background: transparent;
+    text-shadow: 0 0 5px #a855f5, 0 0 10px #a855f5, 0 0 20px #a855f5, 0 0 40px #a855f5;
+    color: #d8b4fe;
+}
+
+/* ── LOGO ── */
+.site-logo {
+    display: block;
+    max-width: 420px;
+    width: 85%;
+    height: auto;
+    margin: 0 auto 12px;
+    filter: drop-shadow(0 0 12px rgba(98, 64, 196, 0.5)) drop-shadow(0 0 30px rgba(203, 169, 244, 0.3));
+    pointer-events: none;
+    user-select: none;
+}
+
+/* ── AUTH CONTAINER ── */
+.auth-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    width: 100%;
+    padding: 20px;
+}
+
+.auth-box {
+    text-align: center;
+    max-width: 500px;
+    width: 92%;
+    padding: 36px 32px;
+    background: var(--panel-bg);
+    border: var(--ridge-border);
+    border-radius: 60px 0px 0px 0px;
+    box-shadow:
+        var(--header-shadow),
+        4px 4px 12px rgba(98, 64, 196, 0.15);
+    position: relative;
+    z-index: 1;
+}
+
+/* ── Titles ── */
+.auth-title {
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    margin-bottom: 6px;
+    text-transform: uppercase;
+    background: var(--purple-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    filter: drop-shadow(0 0 8px rgba(98, 64, 196, 0.3));
+}
+
+.auth-subtitle {
+    font-size: 13px;
+    color: var(--accent-pink);
+    letter-spacing: 2px;
+    margin-bottom: 24px;
+    text-shadow: var(--text-glow);
+}
+
+/* ── Form ── */
+.auth-form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin: 24px 0;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    text-align: left;
+}
+
+.form-group label {
+    font-size: 12px;
+    font-weight: bold;
+    color: var(--purple-dark);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.form-group input {
+    background: #fff;
+    border: var(--ridge-border);
+    border-radius: 8px;
+    padding: 12px 14px;
+    font-size: 14px;
+    color: var(--text-dark);
+    font-family: 'MS UI Gothic', 'Segoe UI', Arial, sans-serif;
+    transition: all 0.3s;
+}
+
+.form-group input:focus {
+    outline: none;
+    border-color: var(--purple-dark);
+    box-shadow: 0 0 10px rgba(98, 64, 196, 0.25), var(--header-shadow);
+}
+
+.form-group input::placeholder {
+    color: #aaa;
+}
+
+/* ── Buttons ── */
+.auth-btn {
+    display: inline-block;
+    padding: 12px 24px;
+    border: var(--ridge-border);
+    border-radius: 10px;
+    font-family: 'MS UI Gothic', 'Segoe UI', Arial, sans-serif;
+    font-weight: bold;
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    cursor: url(https://cur.cursors-4u.net/games/gam-10/gam987.png), pointer;
+    transition: all 0.3s;
+    text-align: center;
+    width: 100%;
+}
+
+.auth-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 14px rgba(98, 64, 196, 0.25), var(--header-shadow);
+}
+
+.auth-btn:active {
+    transform: translateY(0);
+}
+
+.auth-btn.primary {
+    background: var(--purple-gradient);
+    color: var(--text-white);
+    box-shadow: var(--header-shadow);
+    text-shadow: var(--text-glow);
+}
+
+.auth-btn.primary:hover {
+    background: linear-gradient(180deg, rgba(155,132,222,0.95) 5%, rgba(98,64,196,0.95) 39%, rgba(53,21,165,0.95) 92%);
+}
+
+.auth-btn.secondary {
+    background: #fff;
+    color: var(--purple-dark);
+    border-color: var(--purple-main);
+}
+
+.auth-btn.secondary:hover {
+    background: rgba(203, 169, 244, 0.15);
+    border-color: var(--purple-dark);
+}
+
+.auth-btn.logout {
+    background: rgba(192, 57, 43, 0.08);
+    border-color: var(--danger);
+    color: var(--danger);
+}
+
+.auth-btn.logout:hover {
+    background: rgba(192, 57, 43, 0.15);
+}
+
+/* ── Auth Switch & Links ── */
+.auth-switch {
+    margin-top: 18px;
+    font-size: 13px;
+    color: var(--text-muted);
+}
+
+.auth-links {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    margin-top: 14px;
+    flex-wrap: wrap;
+}
+
+.auth-links a {
+    color: var(--purple-dark);
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 13px;
+    transition: color 0.3s;
+    letter-spacing: 0.5px;
+}
+
+.auth-links a:hover {
+    color: var(--accent-hover);
+    text-decoration: underline;
+}
+
+/* ── Messages ── */
+.auth-message {
+    padding: 12px 16px;
+    border-radius: 8px;
+    margin: 14px 0;
+    font-size: 13px;
+    font-weight: bold;
+    text-align: center;
+    border: var(--ridge-border);
+}
+
+.auth-message.success {
+    background: rgba(187, 236, 102, 0.15);
+    border-color: var(--neon-green);
+    color: #2d6b0f;
+}
+
+.auth-message.error {
+    background: rgba(192, 57, 43, 0.08);
+    border-color: var(--danger);
+    color: var(--danger);
+}
+
+.auth-message.info {
+    background: rgba(9, 26, 188, 0.06);
+    border-color: var(--accent-blue);
+    color: var(--accent-blue);
+}
+
+/* ── Wallet Screen ── */
+.wallet-screen {
+    margin-top: 20px;
+    padding: 20px;
+    background: var(--panel-bg);
+    border: var(--ridge-border);
+    border-radius: 0px 0px 0px 60px;
+}
+
+.wallet-screen h2 {
+    font-size: 18px;
+    color: var(--purple-dark);
+    margin-bottom: 16px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    text-shadow: var(--text-glow);
+}
+
+.wallet-info {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-bottom: 16px;
+}
+
+.wallet-status {
+    padding: 10px 14px;
+    border-radius: 8px;
+    margin-bottom: 16px;
+    font-weight: bold;
+    font-size: 13px;
+    background: rgba(192, 57, 43, 0.06);
+    border: 2px ridge rgba(192, 57, 43, 0.4);
+    color: var(--danger);
+}
+
+.wallet-status.connected {
+    background: rgba(187, 236, 102, 0.12);
+    border-color: var(--neon-green);
+    color: #2d6b0f;
+}
+
+.wallet-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    margin-bottom: 16px;
+}
+
+.wallet-btn {
+    padding: 10px 18px;
+    background: var(--purple-gradient);
+    border: var(--ridge-border);
+    border-radius: 8px;
+    color: var(--text-white);
+    font-family: 'MS UI Gothic', 'Segoe UI', Arial, sans-serif;
+    font-weight: bold;
+    font-size: 12px;
+    cursor: url(https://cur.cursors-4u.net/games/gam-10/gam987.png), pointer;
+    transition: all 0.3s;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    box-shadow: var(--header-shadow);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.wallet-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 14px rgba(98, 64, 196, 0.3), var(--header-shadow);
+}
+
+.wallet-btn .wallet-icon {
+    font-size: 16px;
+}
+
+/* ── NFT Section ── */
+.nft-status {
+    margin-top: 18px;
+    padding: 16px;
+    background: var(--panel-bg);
+    border: var(--ridge-border);
+    border-radius: 12px;
+}
+
+.nft-status h3 {
+    font-size: 14px;
+    color: var(--purple-dark);
+    margin-bottom: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.nft-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-height: 250px;
+    overflow-y: auto;
+    padding-right: 4px;
+}
+
+.nft-item {
+    background: #fff;
+    border: 2px ridge var(--purple-main);
+    border-radius: 10px;
+    padding: 10px 14px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    transition: all 0.3s;
+    cursor: url(https://cur.cursors-4u.net/games/gam-10/gam987.png), pointer;
+}
+
+.nft-item:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 3px 12px rgba(98, 64, 196, 0.15);
+    border-color: var(--purple-dark);
+}
+
+.nft-number {
+    font-size: 20px;
+    font-weight: bold;
+    color: var(--purple-dark);
+    min-width: 30px;
+}
+
+.nft-details {
+    flex: 1;
+    text-align: left;
+}
+
+.nft-name {
+    font-size: 14px;
+    font-weight: bold;
+    color: var(--accent-blue);
+}
+
+.nft-type {
+    font-size: 11px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.nft-mint {
+    font-size: 10px;
+    color: #aaa;
+    word-break: break-all;
+}
+
+.nft-error-container {
+    margin-top: 14px;
+    padding: 14px;
+    background: rgba(192, 57, 43, 0.06);
+    border: 2px ridge rgba(192, 57, 43, 0.4);
+    border-radius: 10px;
+    text-align: center;
+}
+
+.nft-error-container h3 {
+    color: var(--danger);
+    font-size: 14px;
+    margin-bottom: 6px;
+}
+
+.nft-error-container p {
+    color: var(--text-muted);
+    font-size: 12px;
+}
+
+/* ── SCROLLBAR (Y2K pixel art) ── */
+::-webkit-scrollbar { width: 16px; }
+::-webkit-scrollbar-track {
+    background: url(https://cinni.net/images/web/scrollbar/track.png) repeat-y center;
+}
+::-webkit-scrollbar-thumb {
+    background: url(https://cinni.net/images/web/scrollbar/thumb.png) repeat-y center;
+    border: 2px solid var(--purple-main);
+}
+::-webkit-scrollbar-button:vertical:start:decrement {
+    background: url(https://cinni.net/images/web/scrollbar/up.png) no-repeat center;
+    height: 16px;
+}
+::-webkit-scrollbar-button:vertical:end:increment {
+    background: url(https://cinni.net/images/web/scrollbar/down.png) no-repeat center;
+    height: 16px;
+}
+
+/* ── RESPONSIVE ── */
+
+/* Phone */
+@media (max-width: 600px) {
+    .site-logo { max-width: 280px; }
+
+    .auth-box {
+        padding: 24px 18px;
+        border-radius: 40px 0px 0px 0px;
+        width: 96%;
+    }
+    .auth-title { font-size: 22px; letter-spacing: 2px; }
+    .auth-subtitle { font-size: 12px; }
+    .auth-form { gap: 12px; }
+    .form-group input {
+        padding: 14px 12px;
+        font-size: 16px; /* prevents iOS zoom */
+    }
+    .auth-btn {
+        padding: 14px 20px;
+        font-size: 14px;
+        min-height: 48px;
+    }
+    .wallet-buttons { flex-direction: column; }
+    .wallet-btn { width: 100%; justify-content: center; }
+    .wallet-screen { padding: 16px; border-radius: 0px 0px 0px 40px; }
+    .nft-item { padding: 8px 10px; }
+    .nft-number { font-size: 16px; }
+    .nft-name { font-size: 13px; }
+    .auth-links { flex-direction: column; gap: 10px; }
+}
+
+/* Small phones */
+@media (max-width: 500px) {
+    .auth-box { padding: 20px 14px; }
+    .auth-title { font-size: 20px; }
+    .wallet-btn { padding: 10px 14px; font-size: 11px; }
+}
+
+/* Very small phones */
+@media (max-width: 375px) {
+    .auth-box { padding: 18px 12px; border-radius: 30px 0px 0px 0px; }
+    .auth-title { font-size: 18px; letter-spacing: 1px; }
+    .auth-btn { padding: 12px 16px; font-size: 13px; }
+    .auth-links { font-size: 12px; }
+}
